@@ -1,0 +1,41 @@
+type Query {
+    # Countries
+    getCountries: [Country]!
+
+    # Cities
+    getCitiesByCountryId(countryId: ID!): [City]!
+
+}
+
+type Country {
+    id: ID!
+    name: String!
+}
+
+type City {
+    id: ID!
+    name: String!
+    country: Country!
+}
+
+type Address {
+    id: ID!
+    street: String
+    postalCode: String
+    country: Country!
+    city: City!
+}
+
+type Mutation {
+    # Addresses
+    updateAddress(
+        countryId: String!
+        cityId: String!
+        address: updateAddressInput!
+    ): Address!
+}
+
+input updateAddressInput {
+    street: String
+    postalCode: String
+}
