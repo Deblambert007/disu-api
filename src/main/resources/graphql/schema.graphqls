@@ -1,9 +1,13 @@
 type Query {
+
     # Countries
     getCountries: [Country]!
 
     # Cities
     getCitiesByCountryId(countryId: ID!): [City]!
+
+    # Addresses
+    getAddressById(id: ID!): Address!
 
 }
 
@@ -27,12 +31,14 @@ type Address {
 }
 
 type Mutation {
+
     # Addresses
     updateAddress(
         countryId: String!
         cityId: String!
         address: updateAddressInput!
     ): Address!
+
 }
 
 input updateAddressInput {
