@@ -42,7 +42,9 @@ spring:
             enable: true
 
   graphql:
-    path: /graphql
+    graphiql:
+      path: /graphiql
+      enabled: true
     schema:
       locations: classpath:graphql/
 
