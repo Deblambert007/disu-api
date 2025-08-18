@@ -34,6 +34,13 @@ type Role {
     id: ID!
     name: String!
     description: String
+    permissions: [Permission]!
+}
+
+type Permission {
+    id: ID!
+    name: String!
+    description: String
 }
 
 type Mutation {
