@@ -30,6 +30,12 @@ type Address {
     city: City!
 }
 
+type Role {
+    id: ID!
+    name: String!
+    description: String
+}
+
 type Mutation {
 
     # Addresses
