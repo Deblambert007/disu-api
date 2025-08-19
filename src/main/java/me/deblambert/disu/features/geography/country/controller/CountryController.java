@@ -15,7 +15,7 @@ public class CountryController {
     private final CountryService countryService;
 
     @QueryMapping
-    public List<CountryResponse> getCountries() {
+    public List<CountryResponse> countries() {
         return this.countryService.findAll();
     }
 

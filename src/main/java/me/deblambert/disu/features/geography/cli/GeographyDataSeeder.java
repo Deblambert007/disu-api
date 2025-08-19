@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-//@Profile("dev")
+@Profile("dev")
 public class GeographyDataSeeder implements CommandLineRunner {
 
     private final CountryRepository countryRepository;

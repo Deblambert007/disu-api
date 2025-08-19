@@ -16,7 +16,7 @@ public class CityController {
     private final CityService cityService;
 
     @QueryMapping
-    public List<CityResponse> getCitiesByCountryId(@Argument Long countryId) {
+    public List<CityResponse> citiesByCountry(@Argument Long countryId) {
         return this.cityService.findAllByCountryId(countryId);
     }
 

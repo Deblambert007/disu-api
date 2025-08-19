@@ -28,11 +28,11 @@ public class AddressEntity {
     @Column
     private String postalCode;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "country_id",  nullable = false)
     private CountryEntity country;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "city_id",  nullable = false)
     private CityEntity city;
 

@@ -1,14 +1,7 @@
 type Query {
-
-    # Countries
-    getCountries: [Country]!
-
-    # Cities
-    getCitiesByCountryId(countryId: ID!): [City]!
-
-    # Addresses
-    getAddressById(id: ID!): Address!
-
+    countries: [Country!]!
+    citiesByCountry(countryId: ID!): [City!]!
+    addressById(id: ID!): Address!
 }
 
 type Country {
@@ -34,7 +27,7 @@ type Role {
     id: ID!
     name: String!
     description: String
-    permissions: [Permission]!
+    permissions: [Permission!]!
 }
 
 type Permission {
@@ -43,18 +36,36 @@ type Permission {
     description: String
 }
 
-type Mutation {
-
-    # Addresses
-    updateAddress(
-        countryId: String!
-        cityId: String!
-        address: updateAddressInput!
-    ): Address!
-
+type Profile {
+    id: ID!
+    firstname: String!
+    lastname: String!
+    avatarUrl: String
+    bio: String
+    phoneNumber: String
+    address: Address!
 }
 
-input updateAddressInput {
+type User {
+    id: ID!
+    profile: Profile!
+    username: String!
+    email: String!
+    password: String!
+    OTP: Int
+    isVerified: Boolean!
+    roles: [Role!]!
+}
+
+type Mutation {
+    updateAddress(
+        countryId: ID!
+        cityId: ID!
+        address: UpdateAddressInput!
+    ): Address!
+}
+
+input UpdateAddressInput {
     street: String
     postalCode: String
 }

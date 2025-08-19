@@ -17,7 +17,7 @@ public class AddressController {
     private final AddressService addressService;
 
     @QueryMapping
-    public AddressResponse getAddressById(@Argument Long id) {
+    public AddressResponse addressById(@Argument Long id) {
         return this.addressService.findById(id);
     }
 
