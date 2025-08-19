@@ -1,13 +1,18 @@
 package me.deblambert.disu.features.profile.domain.mapper;
 
+import lombok.RequiredArgsConstructor;
 import me.deblambert.disu.features.geography.address.domain.dto.response.AddressResponse;
 import me.deblambert.disu.features.geography.address.domain.entities.AddressEntity;
+import me.deblambert.disu.features.geography.address.domain.mapper.AddressMapper;
 import me.deblambert.disu.features.profile.domain.dto.ProfileResponse;
 import me.deblambert.disu.features.profile.domain.entities.ProfileEntity;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class ProfileMapper {
+
+    private final AddressMapper addressMapper;
 
     public ProfileResponse toDto(ProfileEntity entity) {
 
@@ -16,21 +21,12 @@ public class ProfileMapper {
         return ProfileResponse
                 .builder()
                 .id(entity.getId())
-                .firstname(entity.getFirstName())
-                .lastname(entity.getLastName())
+                .firstname(entity.getFirstname())
+                .lastname(entity.getLastname())
                 .avatarUrl(entity.getAvatarUrl())
                 .bio(entity.getBio())
                 .phoneNumber(entity.getPhoneNumber())
-                .address(
-                        AddressResponse
-                                .builder()
-                                .id(address.getId())
-                                .street(address.getStreet())
-                                .postalCode(address.getPostalCode())
-                                .country(address.getCountry())
-                                .city(address.getCity())
-                                .build()
-                )
+                .address(addressMapper.toDto(address))
                 .build();
     }
 
