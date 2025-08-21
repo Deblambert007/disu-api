@@ -23,7 +23,7 @@ public class PermissionEntity {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column
     private String description;
 
     @CreationTimestamp

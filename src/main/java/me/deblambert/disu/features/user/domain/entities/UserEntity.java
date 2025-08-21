@@ -41,7 +41,7 @@ public class UserEntity {
     private int OTP;
 
     @Column(nullable = false)
-    private boolean isVerified = false;
+    private Boolean isVerified = false;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
