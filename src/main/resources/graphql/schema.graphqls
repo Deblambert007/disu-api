@@ -65,6 +65,25 @@ type Mutation {
     ): Address!
 
     createUser(createUser: CreateUserInput!): User!
+
+    verifyOtpUser(verifyOtp: VerifyOtpUserInput!): User!
+
+    connectUser(connect: ConnectUserInput!): UserToken!
+}
+
+type UserToken {
+    user: User
+    token: String
+}
+
+input ConnectUserInput {
+    email: String!
+    password: String!
+}
+
+input VerifyOtpUserInput {
+    email: String!
+    otp: Int!
 }
 
 input UpdateAddressInput {

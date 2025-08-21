@@ -38,7 +38,7 @@ public class UserEntity {
     private String password;
 
     @Column
-    private int OTP;
+    private Integer OTP;
 
     @Column(nullable = false)
     private Boolean isVerified = false;
