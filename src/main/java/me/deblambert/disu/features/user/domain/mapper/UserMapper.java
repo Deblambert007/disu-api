@@ -33,7 +33,7 @@ public class UserMapper {
                 .profile(profileMapper.toDto(profile))
                 .username(entity.getUsername())
                 .email(entity.getEmail())
-                .isVerifier(entity.isVerified())
+                .isVerified(entity.getIsVerified())
                 .roles(roles)
                 .build();
     }

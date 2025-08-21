@@ -16,6 +16,10 @@ public class ProfileMapper {
 
     public ProfileResponse toDto(ProfileEntity entity) {
 
+        if (entity == null) {
+            return null;
+        }
+
         AddressEntity address = entity.getAddress();
 
         return ProfileResponse

@@ -12,7 +12,7 @@ public record UserResponse(
         ProfileResponse profile,
         String username,
         String email,
-        Boolean isVerifier,
+        Boolean isVerified,
         List<RoleResponse> roles
 ) {
 }

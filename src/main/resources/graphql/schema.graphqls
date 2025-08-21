@@ -48,12 +48,12 @@ type Profile {
 
 type User {
     id: ID!
-    profile: Profile!
+    profile: Profile
     username: String!
     email: String!
     password: String!
     OTP: Int
-    isVerified: Boolean!
+    isVerified: Boolean
     roles: [Role!]!
 }
 
@@ -63,9 +63,17 @@ type Mutation {
         cityId: ID!
         address: UpdateAddressInput!
     ): Address!
+
+    createUser(createUser: CreateUserInput!): User!
 }
 
 input UpdateAddressInput {
     street: String
     postalCode: String
+}
+
+input CreateUserInput {
+    username: String
+    email: String
+    password: String
 }
