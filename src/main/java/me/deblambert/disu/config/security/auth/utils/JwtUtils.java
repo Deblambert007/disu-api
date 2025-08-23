@@ -44,7 +44,7 @@ public class JwtUtils {
                 .issuedAt(new Date())
                 .expiration(Date.from(Instant.now().plus(24, ChronoUnit.HOURS)))
                 .claim("authorities", customUserDetail.getAuthorities())
-                .encryptWith(getSecretKey(), Jwts.ENC.A256GCM)
+                .signWith(getSecretKey())
                 .compact();
     }
 

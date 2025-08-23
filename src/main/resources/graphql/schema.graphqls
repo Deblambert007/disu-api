@@ -2,6 +2,7 @@ type Query {
     countries: [Country!]!
     citiesByCountry(countryId: ID!): [City!]!
     addressById(id: ID!): Address!
+    connectUser(connect: ConnectUserInput!): ConnectUserOutput!
 }
 
 type Country {
@@ -48,12 +49,12 @@ type Profile {
 
 type User {
     id: ID!
-    profile: Profile
+    profile: Profile!
     username: String!
     email: String!
     password: String!
     OTP: Int
-    isVerified: Boolean
+    isVerified: Boolean!
     roles: [Role!]!
 }
 
@@ -65,6 +66,23 @@ type Mutation {
     ): Address!
 
     createUser(createUser: CreateUserInput!): User!
+
+    verifyOtpUser(verifyOtp: VerifyOtpUserInput!): User!
+
+}
+
+type ConnectUserOutput {
+    token: String
+}
+
+input ConnectUserInput {
+    email: String!
+    password: String!
+}
+
+input VerifyOtpUserInput {
+    email: String!
+    otp: Int!
 }
 
 input UpdateAddressInput {
