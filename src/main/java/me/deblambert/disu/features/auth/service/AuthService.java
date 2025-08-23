@@ -1,12 +1,15 @@
 package me.deblambert.disu.features.auth.service;
 
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import me.deblambert.disu.common.utils.OTP.OtpUtils;
 import me.deblambert.disu.common.utils.mail.MailUtils;
+import me.deblambert.disu.config.security.auth.entity.CustomUserDetail;
+import me.deblambert.disu.config.security.auth.utils.JwtUtils;
+import me.deblambert.disu.features.auth.domain.dto.request.ConnectUserRequest;
 import me.deblambert.disu.features.auth.domain.dto.request.CreateUserRequest;
 import me.deblambert.disu.features.auth.domain.dto.request.VerifyUserOtpRequest;
+import me.deblambert.disu.features.auth.domain.dto.response.ConnectUserResponse;
 import me.deblambert.disu.features.permission.domain.entities.PermissionEntity;
 import me.deblambert.disu.features.permission.repository.PermissionRepository;
 import me.deblambert.disu.features.role.domain.entities.RoleEntity;
@@ -16,12 +19,15 @@ import me.deblambert.disu.features.user.domain.entities.UserEntity;
 import me.deblambert.disu.features.user.domain.mapper.UserMapper;
 import me.deblambert.disu.features.user.repository.UserRepository;
 import org.apache.coyote.BadRequestException;
-import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.Set;
 
 @Service
@@ -34,7 +40,9 @@ public class AuthService {
     private final UserMapper userMapper;
     private final MailUtils  mailUtils;
     private final OtpUtils otpUtils;
+    private final JwtUtils jwtUtils;
     private final RoleRepository roleRepository;
+    private final AuthenticationManager authenticationManager;
 
     @Transactional
     public UserResponse createUser(CreateUserRequest createUserRequest) throws BadRequestException {
@@ -97,6 +105,25 @@ public class AuthService {
         if (!user.getOTP().equals(otp)) {
             throw new EntityNotFoundException("Invalid OTP");
         }
+    }
+
+    public ConnectUserResponse connectUser(ConnectUserRequest request) throws BadRequestException {
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.email(), request.password()));
+
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        Object principal = authentication.getPrincipal();
+        if (!(principal instanceof CustomUserDetail userDetails)) {
+            throw new UsernameNotFoundException("Authentication principal is not of expected type.");
+        }
+
+        if (!userDetails.isEnabled()) {
+            throw new BadRequestException("Account not verified. Please confirm your email before logging in.");
+        }
+
+        String token = this.jwtUtils.generateToken(userDetails);
+        return new ConnectUserResponse(token);
+
     }
 
 }
