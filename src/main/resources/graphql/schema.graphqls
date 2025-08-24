@@ -2,7 +2,7 @@ type Query {
     countries: [Country!]!
     citiesByCountry(countryId: ID!): [City!]!
     addressById(id: ID!): Address!
-    connectUser(connect: ConnectUserInput!): ConnectUserOutput!
+    connectUser(connect: ConnectUserInput!): ConnectUserOutput
 }
 
 type Country {
@@ -65,9 +65,9 @@ type Mutation {
         address: UpdateAddressInput!
     ): Address!
 
-    createUser(createUser: CreateUserInput!): User!
+    createUser(createUser: CreateUserInput!): User
 
-    verifyOtpUser(verifyOtp: VerifyOtpUserInput!): User!
+    verifyOtpUser(verifyOtp: VerifyOtpUserInput!): User
 
 }
 
