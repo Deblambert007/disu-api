@@ -2,6 +2,8 @@ package me.deblambert.disu.features.auth.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import me.deblambert.disu.common.exceptions.error.domain.entites.AccountNotVerifiedException;
+import me.deblambert.disu.common.exceptions.error.domain.entites.EntityAlreadyExistsException;
 import me.deblambert.disu.common.utils.OTP.OtpUtils;
 import me.deblambert.disu.common.utils.mail.MailUtils;
 import me.deblambert.disu.config.security.auth.entity.CustomUserDetail;
@@ -45,10 +47,10 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
 
     @Transactional
-    public UserResponse createUser(CreateUserRequest createUserRequest) throws BadRequestException {
+    public UserResponse createUser(CreateUserRequest createUserRequest) {
 
         if (userRepository.existsByEmail(createUserRequest.email())) {
-            throw new BadRequestException("Email already exists");
+            throw new EntityAlreadyExistsException("Email already exists");
         }
 
         PermissionEntity permission = permissionRepository.findByName("DEFAULT_PERMISSION")
@@ -107,7 +109,7 @@ public class AuthService {
         }
     }
 
-    public ConnectUserResponse connectUser(ConnectUserRequest request) throws BadRequestException {
+    public ConnectUserResponse connectUser(ConnectUserRequest request) {
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.email(), request.password()));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -118,7 +120,7 @@ public class AuthService {
         }
 
         if (!userDetails.isEnabled()) {
-            throw new BadRequestException("Account not verified. Please confirm your email before logging in.");
+            throw new AccountNotVerifiedException("Account not verified. Please confirm your email before logging in.");
         }
 
         String token = this.jwtUtils.generateToken(userDetails);
