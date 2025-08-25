@@ -1,8 +1,10 @@
 package me.deblambert.disu.common.exceptions.error.controller;
 
 import graphql.GraphQLError;
-import me.deblambert.disu.common.exceptions.error.domain.entites.AccountNotVerifiedException;
-import me.deblambert.disu.common.exceptions.error.domain.entites.EntityAlreadyExistsException;
+import graphql.GraphqlErrorBuilder;
+import jakarta.validation.ConstraintViolationException;
+import me.deblambert.disu.common.exceptions.error.entity.AccountNotVerifiedException;
+import me.deblambert.disu.common.exceptions.error.entity.EntityAlreadyExistsException;
 import org.apache.coyote.BadRequestException;
 import org.springframework.graphql.data.method.annotation.GraphQlExceptionHandler;
 import org.springframework.graphql.execution.ErrorType;
@@ -10,7 +12,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @ControllerAdvice
 public class ErrorExceptionHandler {
@@ -70,6 +74,30 @@ public class ErrorExceptionHandler {
                 ))
                 .build();
     }
+
+    @GraphQlExceptionHandler(ConstraintViolationException.class)
+    public GraphQLError handleConstraintViolationException(ConstraintViolationException ex) {
+
+        List<Map<String, String>> violations = ex.getConstraintViolations()
+                .stream()
+                .map(violation -> Map.of(
+                        "field", violation.getPropertyPath().toString(),
+                        "message", violation.getMessage()
+                ))
+                .collect(Collectors.toList()).reversed();
+
+        return GraphqlErrorBuilder.newError()
+                .message("Validation failed for input.")
+                .errorType(ErrorType.BAD_REQUEST)
+                .extensions(Map.of(
+                                "timestamp", Instant.now(),
+                                "code", "VALIDATION_ERROR",
+                                "violations", violations
+                        )
+                )
+                .build();
+    }
+
 
 
 }

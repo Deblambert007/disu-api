@@ -2,8 +2,8 @@ package me.deblambert.disu.features.auth.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import me.deblambert.disu.common.exceptions.error.domain.entites.AccountNotVerifiedException;
-import me.deblambert.disu.common.exceptions.error.domain.entites.EntityAlreadyExistsException;
+import me.deblambert.disu.common.exceptions.error.entity.AccountNotVerifiedException;
+import me.deblambert.disu.common.exceptions.error.entity.EntityAlreadyExistsException;
 import me.deblambert.disu.common.utils.OTP.OtpUtils;
 import me.deblambert.disu.common.utils.mail.MailUtils;
 import me.deblambert.disu.config.security.auth.entity.CustomUserDetail;

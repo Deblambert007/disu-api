@@ -1,4 +1,4 @@
-package me.deblambert.disu.common.exceptions.error.domain.entites;
+package me.deblambert.disu.common.exceptions.error.entity;
 
 public class AccountNotVerifiedException extends RuntimeException {
     public AccountNotVerifiedException(String message) {
