@@ -1,7 +1,7 @@
 package me.deblambert.disu.features.user.domain.dto.response;
 
 import lombok.Builder;
-import me.deblambert.disu.features.profile.domain.dto.ProfileResponse;
+import me.deblambert.disu.features.profile.domain.dto.response.ProfileResponse;
 import me.deblambert.disu.features.role.domain.dto.RoleResponse;
 
 import java.util.List;
