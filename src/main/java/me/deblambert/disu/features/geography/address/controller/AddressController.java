@@ -21,9 +21,4 @@ public class AddressController {
         return this.addressService.findById(id);
     }
 
-//    @MutationMapping
-//    public AddressResponse updateAddress(@Argument Long countryId, @Argument Long cityId, @Argument String street, @Arguments UpdateAddressRequest request) {
-//        return this.addressService.update(countryId, cityId, request);
-//    }
-
 }

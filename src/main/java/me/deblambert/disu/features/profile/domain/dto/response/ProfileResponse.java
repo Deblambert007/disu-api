@@ -1,4 +1,4 @@
-package me.deblambert.disu.features.profile.domain.dto;
+package me.deblambert.disu.features.profile.domain.dto.response;
 
 import lombok.Builder;
 import me.deblambert.disu.features.geography.address.domain.dto.response.AddressResponse;

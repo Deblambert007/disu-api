@@ -1,10 +1,9 @@
 package me.deblambert.disu.features.profile.domain.mapper;
 
 import lombok.RequiredArgsConstructor;
-import me.deblambert.disu.features.geography.address.domain.dto.response.AddressResponse;
 import me.deblambert.disu.features.geography.address.domain.entities.AddressEntity;
 import me.deblambert.disu.features.geography.address.domain.mapper.AddressMapper;
-import me.deblambert.disu.features.profile.domain.dto.ProfileResponse;
+import me.deblambert.disu.features.profile.domain.dto.response.ProfileResponse;
 import me.deblambert.disu.features.profile.domain.entities.ProfileEntity;
 import org.springframework.stereotype.Component;
 

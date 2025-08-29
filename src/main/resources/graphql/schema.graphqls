@@ -3,6 +3,7 @@ type Query {
     citiesByCountry(countryId: ID!): [City!]!
     addressById(id: ID!): Address!
     connectUser(connect: ConnectUserInput!): ConnectUserOutput
+    currentUser: User
 }
 
 type Country {
@@ -43,13 +44,13 @@ type Profile {
     lastname: String!
     avatarUrl: String
     bio: String
-    phoneNumber: String
+    phoneNumber: String!
     address: Address!
 }
 
 type User {
     id: ID!
-    profile: Profile!
+    profile: Profile
     username: String!
     email: String!
     password: String!
@@ -62,13 +63,26 @@ type Mutation {
     updateAddress(
         countryId: ID!
         cityId: ID!
-        address: UpdateAddressInput!
-    ): Address!
+        address: UpdateAddressInput!): Address!
 
     createUser(createUser: CreateUserInput!): User
 
     verifyOtpUser(verifyOtp: VerifyOtpUserInput!): User
 
+    upsertProfile(createProfile: CreateProfileInput!): Profile
+
+}
+
+input CreateProfileInput {
+    firstname: String!
+    lastname: String!
+    avatarUrl: String
+    bio: String
+    phoneNumber: String!
+    street: String
+    postalCode: String
+    countryId: ID!
+    cityId: ID!
 }
 
 type ConnectUserOutput {
