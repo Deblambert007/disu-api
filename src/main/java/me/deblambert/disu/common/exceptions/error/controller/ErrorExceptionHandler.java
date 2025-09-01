@@ -8,6 +8,7 @@ import me.deblambert.disu.common.exceptions.error.entity.EntityAlreadyExistsExce
 import org.apache.coyote.BadRequestException;
 import org.springframework.graphql.data.method.annotation.GraphQlExceptionHandler;
 import org.springframework.graphql.execution.ErrorType;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 
@@ -47,8 +48,8 @@ public class ErrorExceptionHandler {
                 .build();
     }
 
-    @GraphQlExceptionHandler(AccountNotVerifiedException.class)
-    public GraphQLError handleAccountNotVerifiedException(AccountNotVerifiedException exception) {
+    @GraphQlExceptionHandler(DisabledException.class)
+    public GraphQLError handleAccountNotVerifiedException(DisabledException exception) {
         return GraphQLError.newError()
                 .message(exception.getMessage())
                 .errorType(ErrorType.FORBIDDEN)

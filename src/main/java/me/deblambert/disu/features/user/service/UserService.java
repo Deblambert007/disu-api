@@ -1,5 +1,6 @@
 package me.deblambert.disu.features.user.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import me.deblambert.disu.config.security.auth.entity.CustomUserDetail;
 import me.deblambert.disu.features.user.domain.dto.response.UserResponse;
@@ -18,6 +19,7 @@ public class UserService {
 
     @Transactional
     public UserResponse getCurrentUser() {
+
         CustomUserDetail customUserDetail = (CustomUserDetail) SecurityContextHolder
                 .getContext()
                 .getAuthentication()
@@ -25,9 +27,8 @@ public class UserService {
 
         return this.userRepository.findByEmail(customUserDetail.getUsername())
                 .map(userMapper::toDto)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
+
     }
-
-
 
 }

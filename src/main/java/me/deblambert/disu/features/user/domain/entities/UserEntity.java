@@ -25,7 +25,7 @@ public class UserEntity {
     private Long id;
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinColumn(name = "profile_id", nullable = false)
+    @JoinColumn(name = "profile_id")
     private ProfileEntity profile;
 
     @Column(nullable = false, unique = true)

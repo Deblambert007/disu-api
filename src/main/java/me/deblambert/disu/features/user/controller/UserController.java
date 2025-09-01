@@ -10,17 +10,14 @@ import org.springframework.stereotype.Controller;
 
 @Controller
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class UserController {
-    
 
     private final UserService userService;
 
     @QueryMapping
-    @PreAuthorize("isAuthenticated()")
     public UserResponse currentUser() {
         return this.userService.getCurrentUser();
     }
-
-
 
 }

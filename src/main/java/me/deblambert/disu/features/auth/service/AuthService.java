@@ -110,6 +110,7 @@ public class AuthService {
     }
 
     public ConnectUserResponse connectUser(ConnectUserRequest request) {
+
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.email(), request.password()));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -117,10 +118,6 @@ public class AuthService {
         Object principal = authentication.getPrincipal();
         if (!(principal instanceof CustomUserDetail userDetails)) {
             throw new UsernameNotFoundException("Authentication principal is not of expected type.");
-        }
-
-        if (!userDetails.isEnabled()) {
-            throw new AccountNotVerifiedException("Account not verified. Please confirm your email before logging in.");
         }
 
         String token = this.jwtUtils.generateToken(userDetails);
