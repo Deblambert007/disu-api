@@ -4,6 +4,14 @@ type Query {
     addressById(id: ID!): Address!
     connectUser(connect: ConnectUserInput!): ConnectUserOutput
     currentUser: User
+    workspaceByName(name: String): Workspace!
+}
+
+type Workspace {
+    id: ID!
+    name: String!
+    description: String
+    owner: User
 }
 
 type Country {

@@ -16,7 +16,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
             "roles",
             "roles.permissions"
     })
-    UserEntity findByUsername(String username);
+    UserEntity findByUsername(@NotBlank(message = "Username is required!") @Email(message = "Username must be valid") String username);
 
     @EntityGraph(attributePaths = {
             "profile",

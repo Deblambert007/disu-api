@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import me.deblambert.disu.features.profile.domain.entities.ProfileEntity;
 import me.deblambert.disu.features.role.domain.entities.RoleEntity;
+import me.deblambert.disu.features.workspace.domain.entities.WorkspaceMemberEntity;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -51,6 +52,9 @@ public class UserEntity {
     )
     private Set<RoleEntity> roles = new HashSet<>();
 
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<WorkspaceMemberEntity> memberships = new HashSet<>();
+
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
@@ -58,6 +62,5 @@ public class UserEntity {
     @UpdateTimestamp
     @Column
     private LocalDateTime updatedAt;
-
 
 }

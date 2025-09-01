@@ -2,7 +2,6 @@ package me.deblambert.disu.features.auth.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import me.deblambert.disu.common.exceptions.error.entity.AccountNotVerifiedException;
 import me.deblambert.disu.common.exceptions.error.entity.EntityAlreadyExistsException;
 import me.deblambert.disu.common.utils.OTP.OtpUtils;
 import me.deblambert.disu.common.utils.mail.MailUtils;
@@ -20,6 +19,10 @@ import me.deblambert.disu.features.user.domain.dto.response.UserResponse;
 import me.deblambert.disu.features.user.domain.entities.UserEntity;
 import me.deblambert.disu.features.user.domain.mapper.UserMapper;
 import me.deblambert.disu.features.user.repository.UserRepository;
+import me.deblambert.disu.features.workspace.domain.entities.WorkspaceEntity;
+import me.deblambert.disu.features.workspace.domain.entities.WorkspaceMemberEntity;
+import me.deblambert.disu.features.workspace.repository.WorkspaceMemberRepository;
+import me.deblambert.disu.features.workspace.repository.WorkspaceRepository;
 import org.apache.coyote.BadRequestException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -44,7 +47,10 @@ public class AuthService {
     private final OtpUtils otpUtils;
     private final JwtUtils jwtUtils;
     private final RoleRepository roleRepository;
+    private final WorkspaceRepository workspaceRepository;
+    private final WorkspaceMemberRepository workspaceMemberRepository;
     private final AuthenticationManager authenticationManager;
+
 
     @Transactional
     public UserResponse createUser(CreateUserRequest createUserRequest) {
@@ -70,7 +76,6 @@ public class AuthService {
                     return roleRepository.save(r);
                 });
 
-
         UserEntity user = new UserEntity();
         user.setUsername(createUserRequest.username());
         user.setEmail(createUserRequest.email());
@@ -80,13 +85,32 @@ public class AuthService {
         user.setRoles(Set.of(role));
 
         this.userRepository.save(user);
+
         this.mailUtils.sendOtpConfirmation(user.getEmail(), user.getUsername(), user.getOTP());
 
+        WorkspaceEntity workspace = WorkspaceEntity.builder()
+                .name("My Workspace")
+                .description("Personal workspace for " + user.getUsername())
+                .owner(user)
+                .build();
+
+        this.workspaceRepository.save(workspace);
+
+        WorkspaceMemberEntity membership = WorkspaceMemberEntity.builder()
+                .member(user)
+                .workspace(workspace)
+                .build();
+
+        this.workspaceMemberRepository.save(membership);
+
         return this.userMapper.toDto(user);
+
     }
+
 
     @Transactional
     public UserResponse verifyOtp(VerifyUserOtpRequest request) throws BadRequestException {
+
         var user = this.userRepository.findByEmail(request.email())
                 .orElseThrow(() -> new EntityNotFoundException("User not found"));
 
@@ -97,9 +121,11 @@ public class AuthService {
         this.userRepository.save(user);
 
         return this.userMapper.toDto(user);
+
     }
 
     private void validateOtp(UserEntity user, Integer otp) throws BadRequestException {
+
         if (user.getOTP() == null) {
             throw new BadRequestException("No OTP pending for this user");
         }
@@ -107,6 +133,7 @@ public class AuthService {
         if (!user.getOTP().equals(otp)) {
             throw new EntityNotFoundException("Invalid OTP");
         }
+
     }
 
     public ConnectUserResponse connectUser(ConnectUserRequest request) {
@@ -121,6 +148,7 @@ public class AuthService {
         }
 
         String token = this.jwtUtils.generateToken(userDetails);
+
         return new ConnectUserResponse(token);
 
     }
