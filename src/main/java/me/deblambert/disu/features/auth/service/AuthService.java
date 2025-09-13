@@ -11,6 +11,8 @@ import me.deblambert.disu.features.auth.domain.dto.request.ConnectUserRequest;
 import me.deblambert.disu.features.auth.domain.dto.request.CreateUserRequest;
 import me.deblambert.disu.features.auth.domain.dto.request.VerifyUserOtpRequest;
 import me.deblambert.disu.features.auth.domain.dto.response.ConnectUserResponse;
+import me.deblambert.disu.features.auth.events.AuthCreatedListener;
+import me.deblambert.disu.features.auth.events.dto.AuthCreatedEvent;
 import me.deblambert.disu.features.permission.domain.entities.PermissionEntity;
 import me.deblambert.disu.features.permission.repository.PermissionRepository;
 import me.deblambert.disu.features.role.domain.entities.RoleEntity;
@@ -24,6 +26,7 @@ import me.deblambert.disu.features.workspace.domain.entities.WorkspaceMemberEnti
 import me.deblambert.disu.features.workspace.repository.WorkspaceMemberRepository;
 import me.deblambert.disu.features.workspace.repository.WorkspaceRepository;
 import org.apache.coyote.BadRequestException;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -50,6 +53,7 @@ public class AuthService {
     private final WorkspaceRepository workspaceRepository;
     private final WorkspaceMemberRepository workspaceMemberRepository;
     private final AuthenticationManager authenticationManager;
+    private final ApplicationEventPublisher publisher;
 
 
     @Transactional
@@ -86,7 +90,7 @@ public class AuthService {
 
         this.userRepository.save(user);
 
-        this.mailUtils.sendOtpConfirmation(user.getEmail(), user.getUsername(), user.getOTP());
+        this.publisher.publishEvent(new AuthCreatedEvent(user.getId(), user.getEmail(), user.getUsername(), user.getOTP()));
 
         WorkspaceEntity workspace = WorkspaceEntity.builder()
                 .name("My Workspace")
