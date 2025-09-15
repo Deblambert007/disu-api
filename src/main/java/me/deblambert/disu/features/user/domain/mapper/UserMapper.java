@@ -8,12 +8,10 @@ import me.deblambert.disu.features.role.domain.mapper.RoleMapper;
 import me.deblambert.disu.features.user.domain.dto.response.UserResponse;
 import me.deblambert.disu.features.user.domain.entities.UserEntity;
 import me.deblambert.disu.features.workspace.domain.dto.response.WorkspaceMemberResponse;
-import me.deblambert.disu.features.workspace.domain.entities.WorkspaceMemberEntity;
-import me.deblambert.disu.features.workspace.domain.mapper.WorkspaceMemberMapper;
+import me.deblambert.disu.features.workspace.domain.mappers.WorkspaceMemberMapper;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor

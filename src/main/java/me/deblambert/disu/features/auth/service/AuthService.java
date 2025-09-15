@@ -11,7 +11,6 @@ import me.deblambert.disu.features.auth.domain.dto.request.ConnectUserRequest;
 import me.deblambert.disu.features.auth.domain.dto.request.CreateUserRequest;
 import me.deblambert.disu.features.auth.domain.dto.request.VerifyUserOtpRequest;
 import me.deblambert.disu.features.auth.domain.dto.response.ConnectUserResponse;
-import me.deblambert.disu.features.auth.events.AuthCreatedListener;
 import me.deblambert.disu.features.auth.events.dto.AuthCreatedEvent;
 import me.deblambert.disu.features.permission.domain.entities.PermissionEntity;
 import me.deblambert.disu.features.permission.repository.PermissionRepository;
@@ -23,8 +22,8 @@ import me.deblambert.disu.features.user.domain.mapper.UserMapper;
 import me.deblambert.disu.features.user.repository.UserRepository;
 import me.deblambert.disu.features.workspace.domain.entities.WorkspaceEntity;
 import me.deblambert.disu.features.workspace.domain.entities.WorkspaceMemberEntity;
-import me.deblambert.disu.features.workspace.repository.WorkspaceMemberRepository;
-import me.deblambert.disu.features.workspace.repository.WorkspaceRepository;
+import me.deblambert.disu.features.workspace.repositories.WorkspaceMemberRepository;
+import me.deblambert.disu.features.workspace.repositories.WorkspaceRepository;
 import org.apache.coyote.BadRequestException;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -103,6 +102,7 @@ public class AuthService {
         WorkspaceMemberEntity membership = WorkspaceMemberEntity.builder()
                 .member(user)
                 .workspace(workspace)
+                .roles(Set.of(role))
                 .build();
 
         this.workspaceMemberRepository.save(membership);

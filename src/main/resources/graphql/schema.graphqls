@@ -4,7 +4,15 @@ type Query {
     addressById(id: ID!): Address!
     connectUser(connect: ConnectUserInput!): ConnectUserOutput
     currentUser: User
-    workspaceByName(name: String): Workspace!
+    workspaceById(id: ID!): Workspace!
+    workspaces: [Workspace!]!
+}
+
+type WorkspaceMember {
+    id: ID!
+    userId: ID!
+    workspaceId: ID!
+    roles: [Role!]!
 }
 
 type Workspace {
@@ -79,6 +87,22 @@ type Mutation {
 
     upsertProfile(createProfile: CreateProfileInput!): Profile
 
+    createWorkspace(createWorkspace: CreateWorkspaceInput!): Workspace!
+
+    updateWorkspace(id: ID!, updateWorkspace: UpdateWorkspaceInput!): Workspace!
+
+    deleteWorkspace(id: ID!): Boolean!
+
+}
+
+input UpdateWorkspaceInput {
+    name: String
+    description: String
+}
+
+input CreateWorkspaceInput {
+    name: String!
+    description: String
 }
 
 input CreateProfileInput {

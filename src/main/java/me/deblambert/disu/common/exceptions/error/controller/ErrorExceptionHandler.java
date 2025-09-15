@@ -2,6 +2,7 @@ package me.deblambert.disu.common.exceptions.error.controller;
 
 import graphql.GraphQLError;
 import graphql.GraphqlErrorBuilder;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolationException;
 import me.deblambert.disu.common.exceptions.error.entity.AccountNotVerifiedException;
 import me.deblambert.disu.common.exceptions.error.entity.EntityAlreadyExistsException;
@@ -20,13 +21,26 @@ import java.util.stream.Collectors;
 @ControllerAdvice
 public class ErrorExceptionHandler {
 
+    @GraphQlExceptionHandler(EntityNotFoundException.class)
+    public GraphQLError handleEntityNotFoundException(EntityNotFoundException exception) {
+        return GraphQLError.newError()
+                .message(exception.getMessage())
+                .errorType(ErrorType.NOT_FOUND)
+                .extensions(Map.of(
+                        "code", "USER_001",
+                        "entity", "UserEntity",
+                        "timestamp", Instant.now()
+                ))
+                .build();
+    }
+
     @GraphQlExceptionHandler(EntityAlreadyExistsException.class)
     public GraphQLError handleEntityAlreadyExistsException(EntityAlreadyExistsException exception) {
         return GraphQLError.newError()
                 .message(exception.getMessage())
                 .errorType(ErrorType.BAD_REQUEST)
                 .extensions(Map.of(
-                        "code", "USER_001",
+                        "code", "USER_002",
                         "entity", "UserEntity",
                         "field", "email",
                         "timestamp", Instant.now()
@@ -40,7 +54,7 @@ public class ErrorExceptionHandler {
                 .message(exception.getMessage())
                 .errorType(ErrorType.NOT_FOUND)
                 .extensions(Map.of(
-                        "code", "USER_002",
+                        "code", "USER_003",
                         "entity", "UserEntity",
                         "field", "username",
                         "timestamp", Instant.now()
@@ -54,7 +68,7 @@ public class ErrorExceptionHandler {
                 .message(exception.getMessage())
                 .errorType(ErrorType.FORBIDDEN)
                 .extensions(Map.of(
-                        "code", "USER_003",
+                        "code", "USER_004",
                         "entity", "UserEntity",
                         "field", "isVerified",
                         "timestamp", Instant.now()
@@ -68,7 +82,7 @@ public class ErrorExceptionHandler {
                 .message(exception.getMessage())
                 .errorType(ErrorType.BAD_REQUEST)
                 .extensions(Map.of(
-                        "code", "USER_004",
+                        "code", "USER_005",
                         "entity", "UserEntity",
                         "field", "OTP",
                         "timestamp", Instant.now()
@@ -98,7 +112,5 @@ public class ErrorExceptionHandler {
                 )
                 .build();
     }
-
-
 
 }
