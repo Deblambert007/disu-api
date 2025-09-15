@@ -1,4 +1,4 @@
-package me.deblambert.disu.features.workspace.repository;
+package me.deblambert.disu.features.workspace.repositories;
 
 import me.deblambert.disu.features.workspace.domain.entities.WorkspaceMemberEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
