@@ -40,6 +40,12 @@ public class WorkspaceEntity {
     @JoinColumn(name = "owner_id",  nullable = false)
     private UserEntity owner;
 
+    @OneToMany(mappedBy = "workspace", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<WorkspaceMemberEntity> members = new HashSet<>();
+
+    @Column(nullable = false)
+    private boolean isDefault = false;
+
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;

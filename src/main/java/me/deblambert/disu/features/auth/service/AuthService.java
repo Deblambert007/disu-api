@@ -75,9 +75,10 @@ public class AuthService {
                     RoleEntity r = new RoleEntity();
                     r.setName("OWNER");
                     r.setDescription("Account owner – full access");
-                    r.setPermissions(Set.of(permission));
                     return roleRepository.save(r);
                 });
+
+        role = this.ensureRoleHasPermissions(role, Set.of(permission));
 
         UserEntity user = new UserEntity();
         user.setUsername(createUserRequest.username());
@@ -95,6 +96,7 @@ public class AuthService {
                 .name("My Workspace")
                 .description("Personal workspace for " + user.getUsername())
                 .owner(user)
+                .isDefault(true)
                 .build();
 
         this.workspaceRepository.save(workspace);
@@ -156,5 +158,17 @@ public class AuthService {
         return new ConnectUserResponse(token);
 
     }
+
+    private RoleEntity ensureRoleHasPermissions(RoleEntity role, Set<PermissionEntity> permissions) {
+        boolean updated = false;
+        for (PermissionEntity permission : permissions) {
+            if (!role.getPermissions().contains(permission)) {
+                role.getPermissions().add(permission);
+                updated = true;
+            }
+        }
+        return updated ? roleRepository.save(role) : role;
+    }
+
 
 }

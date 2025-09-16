@@ -1,9 +1,12 @@
-package me.deblambert.disu.features.workspace.controllers;
+package me.deblambert.disu.features.workspace.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import me.deblambert.disu.config.security.auth.entity.CustomUserDetail;
 import me.deblambert.disu.features.workspace.domain.dto.request.CreateWorkspaceRequest;
+import me.deblambert.disu.features.workspace.domain.dto.request.InviteMemberRequest;
+import me.deblambert.disu.features.workspace.domain.dto.response.WorkspaceInvitationResponse;
+import me.deblambert.disu.features.workspace.domain.dto.response.WorkspaceMemberResponse;
 import me.deblambert.disu.features.workspace.domain.dto.response.WorkspaceResponse;
 import me.deblambert.disu.features.workspace.services.WorkspaceService;
 import org.springframework.graphql.data.method.annotation.Argument;
@@ -47,5 +50,23 @@ public class WorkspaceController {
         this.workspaceService.delete(id, userDetail.user().getId());
         return true;
     }
+
+    @MutationMapping
+    public WorkspaceInvitationResponse inviteMemberToWorkspace(@Argument("inviteMember") InviteMemberRequest request, @AuthenticationPrincipal CustomUserDetail userDetail) {
+        return this.workspaceService.inviteMemberToWorkspace(request, userDetail.user().getId());
+    }
+
+    @MutationMapping
+    public WorkspaceInvitationResponse acceptWorkspaceInvitation(@Argument("invitationId") Long invitationId, @AuthenticationPrincipal CustomUserDetail userDetail) {
+        return this.workspaceService.acceptWorkspaceInvitation(invitationId, userDetail.user().getId());
+    }
+
+    @QueryMapping
+    public List<WorkspaceMemberResponse> workspaceMembers(
+            @Argument Long workspaceId,
+            @AuthenticationPrincipal CustomUserDetail userDetail) {
+        return workspaceService.workspaceMembers(workspaceId, userDetail.user().getId());
+    }
+
 
 }
