@@ -6,11 +6,12 @@ type Query {
     currentUser: User
     workspaceById(id: ID!): Workspace!
     workspaces: [Workspace!]!
+    workspaceMembers(workspaceId: ID!): [WorkspaceMember!]!
 }
 
 type WorkspaceMember {
     id: ID!
-    userId: ID!
+    memberId: ID!
     workspaceId: ID!
     roles: [Role!]!
 }
@@ -93,6 +94,24 @@ type Mutation {
 
     deleteWorkspace(id: ID!): Boolean!
 
+    inviteMemberToWorkspace(inviteMember: InviteMemberInput): WorkspaceMember!
+
+    acceptWorkspaceInvitation(invitationId: ID!): WorkspaceInvitation!
+
+}
+
+type WorkspaceInvitation {
+    id: ID!
+    workspace: Workspace!
+    invitedUser: User!
+    role: Role!
+    status: String!
+}
+
+input InviteMemberInput {
+    workspaceId: ID!
+    userEmail: String!
+    roleId: ID!
 }
 
 input UpdateWorkspaceInput {

@@ -23,8 +23,8 @@ public class WorkspaceMemberMapper {
 
         return WorkspaceMemberResponse.builder()
                 .id(entity.getId())
-                .memberId(entity.getId())
-                .workspaceId(entity.getId())
+                .memberId(entity.getMember().getId())
+                .workspaceId(entity.getWorkspace().getId())
                 .roles(roles)
                 .build();
 

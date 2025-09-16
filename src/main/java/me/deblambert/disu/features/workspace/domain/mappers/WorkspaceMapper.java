@@ -20,6 +20,7 @@ public class WorkspaceMapper {
                 .id(entity.getId())
                 .name(entity.getName())
                 .description(entity.getDescription())
+                .ownerId(entity.getOwner().getId())
                 .build();
     }
 

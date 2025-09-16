@@ -3,6 +3,11 @@ server:
     context-path: /api/v1
   port: 8080
 
+app:
+  frontend:
+    base-url: https://localhost:3200
+
+
 spring:
   application:
     name: disu-api
