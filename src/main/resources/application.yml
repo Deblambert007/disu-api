@@ -47,6 +47,9 @@ spring:
             enable: true
 
   graphql:
+    websocket:
+      path: /subscriptions
+      enabled: true
     graphiql:
       path: /graphiql
       enabled: true

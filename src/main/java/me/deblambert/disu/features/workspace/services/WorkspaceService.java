@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import me.deblambert.disu.common.exceptions.error.entity.EntityAlreadyExistsException;
 import me.deblambert.disu.common.utils.mail.MailUtils;
+import me.deblambert.disu.features.notification.events.dto.InvitationAcceptedEvent;
 import me.deblambert.disu.features.role.repository.RoleRepository;
 import me.deblambert.disu.features.user.repository.UserRepository;
 import me.deblambert.disu.features.workspace.domain.dto.request.CreateWorkspaceRequest;
@@ -20,6 +21,7 @@ import me.deblambert.disu.features.workspace.domain.mappers.WorkspaceMemberMappe
 import me.deblambert.disu.features.workspace.repositories.WorkspaceInvitationRepository;
 import me.deblambert.disu.features.workspace.repositories.WorkspaceMemberRepository;
 import me.deblambert.disu.features.workspace.repositories.WorkspaceRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,6 +41,8 @@ public class WorkspaceService {
     private final MailUtils mailUtils;
     private final WorkspaceInvitationRepository workspaceInvitationRepository;
     private final WorkspaceInvitationMapper workspaceInvitationMapper;
+    private final ApplicationEventPublisher applicationEventPublisher;
+
 
     public WorkspaceResponse findById(Long id, Long ownerId) {
         var workspace = this.workspaceRepository.findByIdAndOwnerId(id, ownerId)
@@ -186,6 +190,10 @@ public class WorkspaceService {
 
         invitation.setStatus("ACCEPTED");
         this.workspaceInvitationRepository.save(invitation);
+
+        applicationEventPublisher.publishEvent(
+                new InvitationAcceptedEvent(invitation.getWorkspace().getId(), invitation.getInvitedUser().getId())
+        );
 
         return this.workspaceInvitationMapper.toDto(invitation);
     }

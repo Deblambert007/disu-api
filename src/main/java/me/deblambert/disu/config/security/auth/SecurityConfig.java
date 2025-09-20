@@ -32,7 +32,7 @@ public class SecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/graphiql", "/graphql").permitAll()
+                        .requestMatchers("/graphiql", "/graphql", "/subscriptions").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session ->
