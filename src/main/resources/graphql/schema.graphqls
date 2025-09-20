@@ -1,19 +1,24 @@
 type Query {
-    countries: [Country!]!
-    citiesByCountry(countryId: ID!): [City!]!
-    addressById(id: ID!): Address!
+    countries: [Country!]
+    citiesByCountry(countryId: ID!): [City!]
+    addressById(id: ID!): Address
     connectUser(connect: ConnectUserInput!): ConnectUserOutput
     currentUser: User
-    workspaceById(id: ID!): Workspace!
-    workspaces: [Workspace!]!
-    workspaceMembers(workspaceId: ID!): [WorkspaceMember!]!
+    workspaceById(id: ID!): Workspace
+    workspaces: [Workspace!]
+    workspaceMembers(workspaceId: ID!): [WorkspaceMember!]
+    unreadNotifications(userId: ID!): [Notification!]
+}
+
+type Subscription {
+    notificationReceived: Notification
 }
 
 type WorkspaceMember {
     id: ID!
     memberId: ID!
     workspaceId: ID!
-    roles: [Role!]!
+    roles: [Role!]
 }
 
 type Workspace {
@@ -46,7 +51,7 @@ type Role {
     id: ID!
     name: String!
     description: String
-    permissions: [Permission!]!
+    permissions: [Permission!]
 }
 
 type Permission {
@@ -73,31 +78,27 @@ type User {
     password: String!
     OTP: Int
     isVerified: Boolean!
-    roles: [Role!]!
+    roles: [Role!]
 }
 
 type Mutation {
-    updateAddress(
-        countryId: ID!
-        cityId: ID!
-        address: UpdateAddressInput!): Address!
-
+    updateAddress(countryId: ID!, cityId: ID!, address: UpdateAddressInput!): Address
     createUser(createUser: CreateUserInput!): User
-
     verifyOtpUser(verifyOtp: VerifyOtpUserInput!): User
-
     upsertProfile(createProfile: CreateProfileInput!): Profile
+    createWorkspace(createWorkspace: CreateWorkspaceInput!): Workspace
+    updateWorkspace(id: ID!, updateWorkspace: UpdateWorkspaceInput!): Workspace
+    deleteWorkspace(id: ID!): Boolean
+    inviteMemberToWorkspace(inviteMember: InviteMemberInput!): WorkspaceMember
+    acceptWorkspaceInvitation(invitationId: ID!): WorkspaceInvitation
+}
 
-    createWorkspace(createWorkspace: CreateWorkspaceInput!): Workspace!
-
-    updateWorkspace(id: ID!, updateWorkspace: UpdateWorkspaceInput!): Workspace!
-
-    deleteWorkspace(id: ID!): Boolean!
-
-    inviteMemberToWorkspace(inviteMember: InviteMemberInput): WorkspaceMember!
-
-    acceptWorkspaceInvitation(invitationId: ID!): WorkspaceInvitation!
-
+type Notification {
+    id: ID!
+    type: String!
+    message: String!
+    read: Boolean!
+    createdAt: String!
 }
 
 type WorkspaceInvitation {
